@@ -1,6 +1,6 @@
 # Kubernetes course with kind — deploy, configure, scale and protect a service on your own machine
 
-**By Dorian Chávez, founder of Hábil and integration architect.**
+**By Dorian Chávez, co-founder of Hábil and integration architect.**
 
 **Who it is for:** anyone who has already taken our [Docker course](https://www.habil.mx/en/courses/docker/), or who packages services into containers fluently: you build images, run them, give them volumes and bring them up together with Compose. Intermediate level. You are not expected to have touched Kubernetes or to have a cluster: the course gives you a local one that is created and destroyed in minutes. Every concept is explained as it comes up, along with why it exists, not just how it is written.
 

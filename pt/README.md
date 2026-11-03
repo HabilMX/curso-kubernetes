@@ -1,6 +1,6 @@
 # Curso de Kubernetes com kind — implante, configure, escale e proteja um serviço na própria máquina
 
-**Por Dorian Chávez, fundador da Hábil e arquiteto de integração.**
+**Por Dorian Chávez, cofundador da Hábil e arquiteto de integração.**
 
 **Para quem é:** quem já fez o [curso de Docker](https://www.habil.mx/pt/cursos/docker/) da Hábil, ou quem empacota serviços em contêineres com desenvoltura: constrói imagens, coloca-as para rodar, monta volumes nelas e sobe todas juntas com o Compose. Nível intermediário. Não se supõe contato prévio com o Kubernetes nem ter um cluster: o curso entrega um, local, que é criado e destruído em minutos. Cada conceito é explicado quando aparece, e explica-se por que existe, não só como se escreve.
 
