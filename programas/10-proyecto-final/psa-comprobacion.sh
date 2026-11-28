@@ -14,7 +14,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 ESPERADO="${1:?uso: ./psa-comprobacion.sh <contexto-esperado>}"
 ACTUAL="$(kubectl config current-context 2>/dev/null || true)"
-[ "$ACTUAL" = "$ESPERADO" ] || { echo "ALTO: el contexto activo es «$ACTUAL», no «$ESPERADO»." >&2; exit 1; }
+[ "$ACTUAL" = "$ESPERADO" ] || { echo "ALTO: el contexto activo es «${ACTUAL}», no «${ESPERADO}»." >&2; exit 1; }
 muestra() { printf '\n$ %s\n' "$*"; local rc=0; eval "$@" 2>&1 || rc=$?; [ "$rc" -ne 0 ] && echo "[código de salida: $rc]"; return 0; }
 trap 'kubectl delete namespace psa-control --ignore-not-found --wait=false >/dev/null 2>&1 || true' EXIT
 

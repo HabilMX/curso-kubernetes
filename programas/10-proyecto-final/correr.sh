@@ -63,7 +63,7 @@ trap limpiar EXIT
 
 # --- Comprobaciones antes de crear nada -------------------------------------
 if kind get clusters 2>/dev/null | grep -qx -- "$CLUSTER"; then
-  echo "ALTO: ya existe un clúster de kind llamado «$CLUSTER». Bórralo tú si es tuyo; este guion no lo toca." >&2
+  echo "ALTO: ya existe un clúster de kind llamado «${CLUSTER}». Bórralo tú si es tuyo; este guion no lo toca." >&2
   exit 1
 fi
 for imagen in "${IMAGENES[@]}"; do
@@ -78,7 +78,7 @@ if docker network inspect "$RED_DOCKER" >/dev/null 2>&1; then
   ACTUAL="$(docker network inspect "$RED_DOCKER" -f '{{range .IPAM.Config}}{{.Subnet}} {{end}}')"
   USADA="$(docker network inspect "$RED_DOCKER" -f '{{len .Containers}}')"
   [ "$ACTUAL" = "$SUBRED " ] && [ "$USADA" = 0 ] \
-    || { echo "ALTO: la red «$RED_DOCKER» existe pero es «$ACTUAL» con $USADA contenedores; no es la esperada ($SUBRED, vacía)." >&2; exit 1; }
+    || { echo "ALTO: la red «${RED_DOCKER}» existe pero es «${ACTUAL}» con $USADA contenedores; no es la esperada ($SUBRED, vacía)." >&2; exit 1; }
 elif [ "$RED_DOCKER" = kind ]; then
   : # la red «kind» la crea kind al crear el primer clúster
 else
@@ -95,7 +95,7 @@ contexto_correcto() {
   local actual
   actual="$(kubectl config current-context 2>/dev/null || true)"
   if [ "$actual" != "$CONTEXTO" ]; then
-    echo "ALTO: el contexto activo es «$actual», no «$CONTEXTO». No sigo." >&2
+    echo "ALTO: el contexto activo es «${actual}», no «${CONTEXTO}». No sigo." >&2
     exit 1
   fi
 }
@@ -326,7 +326,7 @@ done
 muestra "kubectl get pods -n revisor -l app=revisor -o wide"
 NODO_DEPURAR="$(k get pod -n revisor depurar -o jsonpath='{.spec.nodeName}')"
 VICTIMA="$(k get nodes -l '!node-role.kubernetes.io/control-plane' -o name | sed 's#node/##' | grep -vx "$NODO_DEPURAR" | head -1)"
-case "$VICTIMA" in "$CLUSTER"-*) ;; *) echo "ALTO: la víctima «$VICTIMA» no es un nodo de este clúster." >&2; exit 1 ;; esac
+case "$VICTIMA" in "$CLUSTER"-*) ;; *) echo "ALTO: la víctima «${VICTIMA}» no es un nodo de este clúster." >&2; exit 1 ;; esac
 fuera "docker stop $VICTIMA"
 printf '\n# una petición cada 2 s durante 90 s, con límite de 2 s cada una (se muestran los cambios)\n'
 contexto_correcto
@@ -373,7 +373,7 @@ muestra "kubectl get servicel2statuses -n metallb-system"
 POD_REVISOR="$(k get pods -n revisor -l app=revisor -o jsonpath='{.items[0].metadata.name}')"
 POD_IP="$(k get pod -n revisor "$POD_REVISOR" -o jsonpath='{.status.podIP}')"
 POD_NODO="$(k get pod -n revisor "$POD_REVISOR" -o jsonpath='{.spec.nodeName}')"
-case "$POD_NODO" in "$CLUSTER"-*) ;; *) echo "ALTO: nodo «$POD_NODO» ajeno" >&2; exit 1 ;; esac
+case "$POD_NODO" in "$CLUSTER"-*) ;; *) echo "ALTO: nodo «${POD_NODO}» ajeno" >&2; exit 1 ;; esac
 printf '\n# el Pod %s vive en %s con la IP %s\n' "$POD_REVISOR" "$POD_NODO" "$POD_IP"
 fuera "docker stop $CLUSTER-control-plane"
 SEG0=$SECONDS

@@ -40,10 +40,10 @@ trap limpiar EXIT
 
 case "$CLUSTER" in
   curso-k8s-*) ;;
-  *) echo "ALTO: el clúster «$CLUSTER» no lleva el prefijo curso-k8s-. No sigo." >&2; exit 1 ;;
+  *) echo "ALTO: el clúster «${CLUSTER}» no lleva el prefijo curso-k8s-. No sigo." >&2; exit 1 ;;
 esac
 if kind get clusters 2>/dev/null | grep -qx -- "$CLUSTER"; then
-  echo "ALTO: ya existe un clúster de kind llamado «$CLUSTER». Bórralo tú si es tuyo; este guion no lo toca." >&2
+  echo "ALTO: ya existe un clúster de kind llamado «${CLUSTER}». Bórralo tú si es tuyo; este guion no lo toca." >&2
   exit 1
 fi
 
@@ -73,7 +73,7 @@ contexto_correcto() {
   local actual
   actual="$(kubectl config current-context 2>/dev/null || true)"
   if [ "$actual" != "$CONTEXTO" ]; then
-    echo "ALTO: el contexto activo es «$actual», no «$CONTEXTO». No sigo." >&2
+    echo "ALTO: el contexto activo es «${actual}», no «${CONTEXTO}». No sigo." >&2
     return 1
   fi
 }

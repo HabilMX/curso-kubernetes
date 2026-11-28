@@ -63,7 +63,7 @@ trap limpiar EXIT
 
 # --- Comprobaciones antes de crear nada -------------------------------------
 if kind get clusters 2>/dev/null | grep -qx -- "$CLUSTER"; then
-  echo "ALTO: ya existe un clúster de kind llamado «$CLUSTER». Bórralo tú si es tuyo; este guion no lo toca." >&2
+  echo "ALTO: ya existe un clúster de kind llamado «${CLUSTER}». Bórralo tú si es tuyo; este guion no lo toca." >&2
   exit 1
 fi
 for imagen in "${IMAGENES[@]}"; do
@@ -76,7 +76,7 @@ fi
 RED_REAL="$(docker network inspect "$RED" -f '{{range .IPAM.Config}}{{.Subnet}} {{end}}' 2>/dev/null || true)"
 case " $RED_REAL " in
   *" $SUBRED "*) ;;
-  *) echo "ALTO: la red «$RED» de Docker es «$RED_REAL», no $SUBRED. Ajusta RED y SUBRED." >&2; exit 1 ;;
+  *) echo "ALTO: la red «${RED}» de Docker es «${RED_REAL}», no $SUBRED. Ajusta RED y SUBRED." >&2; exit 1 ;;
 esac
 if docker run --rm --network "$RED" --name "$CLUSTER-cliente" "$CURL_IMAGEN" -s -o /dev/null -m 3 "http://$PRIMERA_IP/" >/dev/null 2>&1; then
   echo "ALTO: alguien ya contesta en $PRIMERA_IP (¿otro clúster con MetalLB y el mismo rango?). Espera a que termine." >&2
@@ -91,7 +91,7 @@ contexto_correcto() {
   local actual
   actual="$(kubectl config current-context 2>/dev/null || true)"
   if [ "$actual" != "$CONTEXTO" ]; then
-    echo "ALTO: el contexto activo es «$actual», no «$CONTEXTO». No sigo." >&2
+    echo "ALTO: el contexto activo es «${actual}», no «${CONTEXTO}». No sigo." >&2
     exit 1
   fi
 }

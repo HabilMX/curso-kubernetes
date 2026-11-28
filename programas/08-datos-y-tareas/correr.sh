@@ -64,7 +64,7 @@ trap limpiar EXIT
 
 # --- Comprobaciones antes de crear nada -------------------------------------
 if kind get clusters 2>/dev/null | grep -qx -- "$CLUSTER"; then
-  echo "ALTO: ya existe un clúster de kind llamado «$CLUSTER». Bórralo tú si es tuyo; este guion no lo toca." >&2
+  echo "ALTO: ya existe un clúster de kind llamado «${CLUSTER}». Bórralo tú si es tuyo; este guion no lo toca." >&2
   exit 1
 fi
 for imagen in "${IMAGENES[@]}"; do
@@ -80,12 +80,12 @@ fi
 case "$RED_DOCKER" in
   kind)               SUBRED_ESPERADA=172.18.0.0/16; RANGO=172.18.255.200-172.18.255.220; PRIMERA_IP=172.18.255.200 ;;
   curso-k8s-red-l8)   SUBRED_ESPERADA=172.28.0.0/16; RANGO=172.28.255.200-172.28.255.250; PRIMERA_IP=172.28.255.200 ;;
-  *) echo "ALTO: no conozco la red «$RED_DOCKER». Usa «kind» o «curso-k8s-red-l8»." >&2; exit 1 ;;
+  *) echo "ALTO: no conozco la red «${RED_DOCKER}». Usa «kind» o «curso-k8s-red-l8»." >&2; exit 1 ;;
 esac
 RED="$(docker network inspect "$RED_DOCKER" -f '{{range .IPAM.Config}}{{.Subnet}} {{end}}' 2>/dev/null || true)"
 case " $RED " in
   *" $SUBRED_ESPERADA "*) ;;
-  *) echo "ALTO: la red «$RED_DOCKER» de Docker es «$RED», no $SUBRED_ESPERADA. Ajusta el rango de MetalLB o usa otra red." >&2; exit 1 ;;
+  *) echo "ALTO: la red «${RED_DOCKER}» de Docker es «${RED}», no $SUBRED_ESPERADA. Ajusta el rango de MetalLB o usa otra red." >&2; exit 1 ;;
 esac
 if docker run --rm --network "$RED_DOCKER" --name "$CLUSTER-cliente" "$CURL_IMAGEN" -s -o /dev/null -m 3 "http://$PRIMERA_IP/" >/dev/null 2>&1; then
   echo "ALTO: alguien ya contesta en $PRIMERA_IP (¿otro clúster con MetalLB y el mismo rango?). Espera a que termine." >&2
@@ -105,7 +105,7 @@ contexto_correcto() {
   local actual
   actual="$(kubectl config current-context 2>/dev/null || true)"
   if [ "$actual" != "$CONTEXTO" ]; then
-    echo "ALTO: el contexto activo es «$actual», no «$CONTEXTO». No sigo." >&2
+    echo "ALTO: el contexto activo es «${actual}», no «${CONTEXTO}». No sigo." >&2
     exit 1
   fi
 }
@@ -150,7 +150,7 @@ esperar_codigo() {
     [ "$c" = "$2" ] && return 0
     sleep 1
   done
-  echo "(aviso: $1 no contestó $2 en 60 s; contestó «$c»)"
+  echo "(aviso: $1 no contestó $2 en 60 s; contestó «${c}»)"
 }
 # esperar_jobs PREFIJO N SEGUNDOS → espera, mostrando cada 10 s lo que va pasando, a que
 # haya N Jobs con ese prefijo terminados con éxito (los crea el CronJob solo)

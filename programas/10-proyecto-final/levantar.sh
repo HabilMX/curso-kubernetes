@@ -24,7 +24,7 @@ NODO_CONTROL="${ESPERADO#kind-}-control-plane"
 contexto() {
   local actual
   actual="$(kubectl config current-context 2>/dev/null || true)"
-  [ "$actual" = "$ESPERADO" ] || { echo "ALTO: el contexto activo es «$actual», no «$ESPERADO»." >&2; exit 1; }
+  [ "$actual" = "$ESPERADO" ] || { echo "ALTO: el contexto activo es «${actual}», no «${ESPERADO}»." >&2; exit 1; }
 }
 
 # El token no se versiona: si falta, se genera uno nuevo (de mentira, para el curso).

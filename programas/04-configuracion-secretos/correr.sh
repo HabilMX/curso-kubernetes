@@ -49,7 +49,7 @@ limpiar() {
 trap limpiar EXIT
 
 if kind get clusters 2>/dev/null | grep -qx -- "$CLUSTER"; then
-  echo "ALTO: ya existe un clúster de kind llamado «$CLUSTER». Bórralo tú si es tuyo; este guion no lo toca." >&2
+  echo "ALTO: ya existe un clúster de kind llamado «${CLUSTER}». Bórralo tú si es tuyo; este guion no lo toca." >&2
   exit 1
 fi
 for imagen in "${IMAGENES[@]}"; do
@@ -72,7 +72,7 @@ contexto_correcto() {
   local actual
   actual="$(kubectl config current-context 2>/dev/null || true)"
   if [ "$actual" != "$CONTEXTO" ]; then
-    echo "ALTO: el contexto activo es «$actual», no «$CONTEXTO». No sigo." >&2
+    echo "ALTO: el contexto activo es «${actual}», no «${CONTEXTO}». No sigo." >&2
     exit 1
   fi
 }

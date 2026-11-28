@@ -71,7 +71,7 @@ trap limpiar EXIT
 
 # --- Comprobaciones antes de crear nada -------------------------------------
 if kind get clusters 2>/dev/null | grep -qx -- "$CLUSTER"; then
-  echo "ALTO: ya existe un clúster de kind llamado «$CLUSTER». Bórralo tú si es tuyo; este guion no lo toca." >&2
+  echo "ALTO: ya existe un clúster de kind llamado «${CLUSTER}». Bórralo tú si es tuyo; este guion no lo toca." >&2
   exit 1
 fi
 OTROS="$(kind get clusters 2>/dev/null | grep -c '^curso-k8s-l' || true)"
@@ -95,13 +95,13 @@ verificar_red() {
   real="$(docker network inspect "$RED" -f '{{range .IPAM.Config}}{{.Subnet}} {{end}}' 2>/dev/null || true)"
   case " $real " in
     *" $SUBRED "*) ;;
-    *) echo "ALTO: la red de Docker «$RED» es «$real», no $SUBRED. Ajusta CURSO_RED/CURSO_SUBRED y infra/metallb-pool.yaml." >&2; exit 1 ;;
+    *) echo "ALTO: la red de Docker «${RED}» es «${real}», no $SUBRED. Ajusta CURSO_RED/CURSO_SUBRED y infra/metallb-pool.yaml." >&2; exit 1 ;;
   esac
 }
 if docker network inspect "$RED" >/dev/null 2>&1; then
   verificar_red
 elif [ "$RED" != kind ]; then
-  echo "ALTO: la red «$RED» no existe. Créala tú antes: docker network create --subnet $SUBRED $RED" >&2
+  echo "ALTO: la red «${RED}» no existe. Créala tú antes: docker network create --subnet $SUBRED $RED" >&2
   exit 1
 fi   # (la red «kind» nace con el primer clúster; se verifica después de crearlo)
 if [ "$RED" != kind ]; then
@@ -134,7 +134,7 @@ contexto_correcto() {
   local actual
   actual="$(kubectl config current-context 2>/dev/null || true)"
   if [ "$actual" != "$CONTEXTO" ]; then
-    echo "ALTO: el contexto activo es «$actual», no «$CONTEXTO». No sigo." >&2
+    echo "ALTO: el contexto activo es «${actual}», no «${CONTEXTO}». No sigo." >&2
     exit 1
   fi
 }

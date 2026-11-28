@@ -29,7 +29,7 @@ limpiar() {
 trap limpiar EXIT
 
 if kind get clusters 2>/dev/null | grep -qx -- "$CLUSTER"; then
-  echo "ALTO: ya existe un clúster llamado «$CLUSTER»; este guion no lo toca." >&2; exit 1
+  echo "ALTO: ya existe un clúster llamado «${CLUSTER}»; este guion no lo toca." >&2; exit 1
 fi
 
 crear() {

@@ -23,6 +23,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # La máquina de CI trae un bash moderno y nunca vería el error que el bash de la Mac
+      # (3.2) sí tiene. Por eso se revisa el texto de los guiones, no su ejecución.
+      - name: Los guiones corren con el bash de la Mac
+        run: herramientas/verificar-bash32.sh
+
       - name: El medidor de profundidad sabe fallar (control positivo)
         run: herramientas/autoprueba-medir-profundidad.sh
 

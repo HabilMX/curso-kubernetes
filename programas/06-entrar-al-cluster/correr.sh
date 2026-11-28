@@ -53,7 +53,7 @@ trap limpiar EXIT
 
 # --- Comprobaciones antes de crear nada -------------------------------------
 if kind get clusters 2>/dev/null | grep -qx -- "$CLUSTER"; then
-  echo "ALTO: ya existe un clúster de kind llamado «$CLUSTER». Bórralo tú si es tuyo; este guion no lo toca." >&2
+  echo "ALTO: ya existe un clúster de kind llamado «${CLUSTER}». Bórralo tú si es tuyo; este guion no lo toca." >&2
   exit 1
 fi
 for imagen in "${IMAGENES[@]}"; do
@@ -69,7 +69,7 @@ fi
 RED="$(docker network inspect kind -f '{{range .IPAM.Config}}{{.Subnet}} {{end}}' 2>/dev/null || true)"
 case " $RED " in
   *" 172.18.0.0/16 "*) ;;
-  *) echo "ALTO: la red «kind» de Docker es «$RED», no 172.18.0.0/16. Ajusta el rango de infra/metallb-pool.yaml." >&2; exit 1 ;;
+  *) echo "ALTO: la red «kind» de Docker es «${RED}», no 172.18.0.0/16. Ajusta el rango de infra/metallb-pool.yaml." >&2; exit 1 ;;
 esac
 if docker run --rm --network kind --name "$CLUSTER-cliente" "$CURL_IMAGEN" -s -o /dev/null -m 3 http://172.18.255.200/ >/dev/null 2>&1; then
   echo "ALTO: alguien ya contesta en 172.18.255.200 (¿otro clúster con MetalLB y el mismo rango?). Espera a que termine." >&2
@@ -84,7 +84,7 @@ contexto_correcto() {
   local actual
   actual="$(kubectl config current-context 2>/dev/null || true)"
   if [ "$actual" != "$CONTEXTO" ]; then
-    echo "ALTO: el contexto activo es «$actual», no «$CONTEXTO». No sigo." >&2
+    echo "ALTO: el contexto activo es «${actual}», no «${CONTEXTO}». No sigo." >&2
     exit 1
   fi
 }
@@ -141,7 +141,7 @@ esperar_codigo() {
     [ "$c" = "$2" ] && { echo "(espera: la puerta ya contesta $2 en $1)"; return 0; }
     sleep 1
   done
-  echo "(aviso: $1 no contestó $2 en 60 s; contestó «$c»)"
+  echo "(aviso: $1 no contestó $2 en 60 s; contestó «${c}»)"
 }
 disco() {
   docker run --rm --entrypoint df "$CURL_IMAGEN" -h /etc/hostname 2>/dev/null | awk 'NR==2{print "disco de Docker: " $5 " usado"}'

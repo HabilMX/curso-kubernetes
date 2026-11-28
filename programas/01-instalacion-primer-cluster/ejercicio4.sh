@@ -33,7 +33,7 @@ trap limpiar EXIT
 
 for c in "$CURSO" "$OTRO"; do
   if kind get clusters 2>/dev/null | grep -qx -- "$c"; then
-    echo "ALTO: ya existe un clúster de kind llamado «$c». Este guion no lo toca." >&2
+    echo "ALTO: ya existe un clúster de kind llamado «${c}». Este guion no lo toca." >&2
     exit 1
   fi
 done
@@ -51,7 +51,7 @@ paso() {
 contexto_es() {
   local actual
   actual="$(kubectl config current-context 2>/dev/null || true)"
-  [ "$actual" = "$1" ] || { echo "ALTO: el contexto activo es «$actual», no «$1». No sigo." >&2; exit 1; }
+  [ "$actual" = "$1" ] || { echo "ALTO: el contexto activo es «${actual}», no «$1». No sigo." >&2; exit 1; }
 }
 # crear NOMBRE [ARGS] → crea el clúster sin la animación de kind y lo anota
 crear() {
